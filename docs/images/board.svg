@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>The board's front and back: ports, buttons and the USB-OTG solder pad</title>
+  <rect width="900" height="640" fill="#ffffff"/>
+
+  <!-- FRONT, connectors at the bottom -->
+  <text x="225" y="34" font-size="20" font-weight="700" text-anchor="middle" fill="#1b2130">Front</text>
+  <rect x="165" y="52" width="120" height="44" fill="#22252d"/>
+  <path d="M175 88V64h14v18h14V64h14v18h14V64h14v18h14V64" fill="none" stroke="#5b6270" stroke-width="3"/>
+  <rect x="125" y="92" width="200" height="450" rx="6" fill="#14171f"/>
+  <rect x="165" y="96" width="120" height="126" rx="3" fill="#c9ccd3"/>
+  <text x="225" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#30353f">ESP32-S3-N16R8</text>
+  <text x="225" y="172" font-size="10" text-anchor="middle" fill="#30353f">16 MB flash &#183; 8 MB PSRAM</text>
+  <g>
+    <rect x="130" y="104" width="10" height="424" rx="4" fill="#3a3f4b"/>
+    <rect x="310" y="104" width="10" height="424" rx="4" fill="#3a3f4b"/>
+  </g>
+  <rect x="246" y="244" width="38" height="26" rx="3" fill="#8a909c"/><circle cx="265" cy="257" r="7" fill="#22252d"/>
+  <rect x="246" y="286" width="38" height="26" rx="3" fill="#8a909c"/><circle cx="265" cy="299" r="7" fill="#22252d"/>
+  <text x="238" y="262" font-size="13" text-anchor="end" fill="#ffffff">RST</text>
+  <text x="238" y="304" font-size="13" text-anchor="end" fill="#ffffff">BOOT</text>
+  <rect x="150" y="428" width="9" height="13" fill="#d7dae0"/><rect x="150" y="444" width="9" height="13" fill="#d7dae0"/>
+  <text x="167" y="447" font-size="12" fill="#ffffff">IN-OUT</text>
+  <rect x="150" y="494" width="62" height="70" rx="6" fill="#b9bdc6"/><rect x="238" y="494" width="62" height="70" rx="6" fill="#b9bdc6"/>
+  <text x="181" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#0b7a6d">USB</text>
+  <text x="269" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#2458b8">COM</text>
+  <text x="181" y="612" font-size="13" text-anchor="middle" fill="#1b2130">pedal only</text>
+  <text x="269" y="612" font-size="13" text-anchor="middle" fill="#1b2130">power / PC</text>
+  <path d="M146 442H112" stroke="#6b7280" stroke-width="2"/>
+  <text x="106" y="438" font-size="14" text-anchor="end" fill="#1b2130">Leave this</text>
+  <text x="106" y="456" font-size="14" text-anchor="end" fill="#1b2130">one open</text>
+
+  <!-- BACK, connectors at the top -->
+  <text x="600" y="34" font-size="20" font-weight="700" text-anchor="middle" fill="#1b2130">Back</text>
+  <rect x="525" y="76" width="62" height="60" rx="6" fill="#b9bdc6"/><rect x="613" y="76" width="62" height="60" rx="6" fill="#b9bdc6"/>
+  <text x="556" y="66" font-size="17" font-weight="700" text-anchor="middle" fill="#0b7a6d">USB</text>
+  <text x="644" y="66" font-size="17" font-weight="700" text-anchor="middle" fill="#2458b8">COM</text>
+  <rect x="540" y="540" width="120" height="44" fill="#22252d"/>
+  <rect x="500" y="98" width="200" height="446" rx="6" fill="#14171f"/>
+  <rect x="505" y="108" width="10" height="424" rx="4" fill="#d6c21f"/><rect x="685" y="108" width="10" height="424" rx="4" fill="#d6c21f"/>
+  <text x="556" y="124" font-size="12" text-anchor="middle" fill="#ffffff">USB</text>
+  <text x="644" y="124" font-size="12" text-anchor="middle" fill="#ffffff">COM</text>
+  <text transform="translate(533 223) rotate(-90)" font-size="13" text-anchor="middle" fill="#ffffff">USB-OTG</text>
+  <rect x="556" y="206" width="16" height="15" fill="#e6e8ed"/><rect x="556" y="226" width="16" height="15" fill="#e6e8ed"/>
+  <circle cx="564" cy="223" r="27" fill="none" stroke="#ff5a5a" stroke-width="4"/>
+  <text x="600" y="400" font-size="15" text-anchor="middle" fill="#ffffff">ESP32-S3</text>
+  <path d="M592 223H716" stroke="#ff5a5a" stroke-width="2.5"/>
+  <text x="722" y="206" font-size="15" font-weight="700" fill="#c02626">Join these two</text>
+  <text x="722" y="226" font-size="15" font-weight="700" fill="#c02626">pads with solder</text>
+  <text x="722" y="250" font-size="13" fill="#1b2130">USB then supplies</text>
+  <text x="722" y="267" font-size="13" fill="#1b2130">5 V to the pedal</text>
+
+  <!-- close-up -->
+  <g transform="translate(722 320)">
+    <text x="0" y="0" font-size="13" fill="#1b2130">as delivered</text>
+    <rect x="0" y="12" width="26" height="22" fill="#aeb3bd"/><rect x="34" y="12" width="26" height="22" fill="#aeb3bd"/>
+    <text x="0" y="66" font-size="13" fill="#1b2130">soldered</text>
+    <rect x="0" y="78" width="26" height="22" fill="#aeb3bd"/><rect x="34" y="78" width="26" height="22" fill="#aeb3bd"/>
+    <ellipse cx="30" cy="89" rx="25" ry="14" fill="#7f8794"/>
+  </g>
+</svg>

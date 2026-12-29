@@ -1,0 +1,14 @@
+{
+  "name": "ms60bplus-esp32-s3",
+  "version": "1.6.2",
+  "description": "Wi-Fi remote for the ZOOM MS-60B+ on an ESP32-S3",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sim": "node test/sim.mjs",
+    "test": "node --test test/pedal.test.mjs",
+    "cert": "node tools/make_cert.mjs",
+    "web": "node tools/build_web.mjs"
+  }
+}

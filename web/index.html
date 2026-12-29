@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MS-60B+">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>MS-60B+ remote</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="5" height="14" rx="1.5"/><rect x="10" y="5" width="5" height="14" rx="1.5"/><rect x="17" y="5" width="4" height="14" rx="1.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M7 8.5V4M17 8.5V4M7 20v-4.5M17 20v-4.5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pedal" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3.5-6"/><circle cx="12" cy="16" r="1.3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M8.5 20 3.5 15a1.5 1.5 0 0 1 0-2.1l9.4-9.4a1.5 1.5 0 0 1 2.1 0l5.5 5.5a1.5 1.5 0 0 1 0 2.1L11.6 20M8 8.5l7.5 7.5M7 20h14"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M9.8 16.5a3.2 3.2 0 0 1 4.4 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div id="insets"></div>
+<div id="stage">
+  <nav id="rail">
+    <button data-s="play" class="on"><svg class="i"><use href="#i-play"/></svg>PLAY</button>
+    <button data-s="edit"><svg class="i"><use href="#i-edit"/></svg>EDIT</button>
+    <button data-s="pick"><svg class="i"><use href="#i-add"/></svg>ADD</button>
+    <button data-s="patches"><svg class="i"><use href="#i-list"/></svg>PATCHES</button>
+    <button data-s="pedal"><svg class="i"><use href="#i-pedal"/></svg>PEDAL</button>
+    <button data-s="wifi"><svg class="i"><use href="#i-wifi"/></svg>WI-FI</button>
+    <div class="sp"></div>
+    <div id="conn" class="wait"></div>
+  </nav>
+  <main>
+    <section class="screen on" id="s-play">
+      <div class="hdr">
+        <div class="pnum" id="pnum"></div>
+        <div class="pname" id="pname"></div>
+        <button class="chip dirty" id="dirty" hidden>EDITED</button>
+        <button class="chip" data-go="pedal">BPM <b id="bpmchip"></b></button>
+        <button class="chip" id="full" aria-label="Full screen"><svg class="i"><use href="#i-full"/></svg></button>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="nav">
+        <button id="prev"><span class="lab"><svg class="i"><use href="#i-left"/></svg>PREV</span><small id="prevn"></small></button>
+        <button class="tu" data-go="tuner" aria-label="Tuner"><svg class="i"><use href="#i-tune"/></svg><span>TUNER</span></button>
+        <button id="next" class="nx"><span class="lab">NEXT<svg class="i"><use href="#i-right"/></svg></span><small id="nextn"></small></button>
+      </div>
+    </section>
+    <section class="screen" id="s-edit">
+      <div class="tools patch">
+        <button id="rename" aria-label="Rename patch"><b id="editnum"></b><span id="editname"></span><svg class="i"><use href="#i-pen"/></svg></button>
+        <div class="grow"></div>
+        <button id="import"><svg class="i"><use href="#i-in"/></svg>Import</button>
+        <button id="export"><svg class="i"><use href="#i-out"/></svg>Export</button>
+        <button id="erase"><svg class="i"><use href="#i-erase"/></svg>Erase</button>
+      </div>
+      <div class="chain" id="chain"></div>
+      <div class="knobs swipe" id="knobs"></div>
+      <div class="tools">
+        <button id="byp"></button>
+        <button id="repl"><svg class="i"><use href="#i-swap"/></svg>Replace</button>
+        <button id="mvl" aria-label="Move left"><svg class="i"><use href="#i-left"/></svg></button><button id="mvr" aria-label="Move right"><svg class="i"><use href="#i-right"/></svg></button>
+        <button id="del" aria-label="Remove effect"><svg class="i"><use href="#i-trash"/></svg></button>
+        <div class="grow"></div>
+        <div class="dsp">DSP <div class="bar"><i id="dspbar"></i></div><span id="dspv"></span></div>
+        <button class="pri" id="save">Save</button>
+      </div>
+    </section>
+    <section class="screen" id="s-pick">
+      <div class="hdr" style="height:32px">
+        <div class="chip" id="pickfor" style="flex:1"></div>
+        <div class="dsp">Room left <b id="room" style="color:var(--text)"></b></div>
+      </div>
+      <div class="pick"><div class="cats" id="cats"></div>
+        <div class="fxwrap"><div class="fxgrid swipe" id="fxgrid"></div><div class="pages" id="fxpages" style="justify-content:center;height:10px"></div></div></div>
+    </section>
+    <section class="screen" id="s-patches">
+      <div class="hdr" style="height:34px"><div class="banks" id="banks"></div></div>
+      <div class="pgrid swipe" id="pgrid"></div>
+    </section>
+    <section class="screen" id="s-pedal"><div class="sgrid" id="sgrid"></div></section>
+    <section class="screen" id="s-tuner">
+      <div class="tuner"><div class="note" id="tnote"></div><div class="scale"><i id="tneedle"></i></div><div class="cents" id="tcents"></div><button class="btn" data-go="play">Close tuner</button></div>
+    </section>
+    <section class="screen" id="s-wifi">
+      <div class="hdr" style="height:auto;align-items:flex-start"><div class="info" id="wifiinfo" style="flex:1"></div><button class="btn" id="install" hidden>Install app</button></div>
+      <form class="form" id="wifiform" autocomplete="off">
+        <label>YOUR WI-FI NETWORK<input id="wssid" maxlength="32" placeholder="Empty = own network only" autocapitalize="off" spellcheck="false"></label>
+        <label>ITS PASSWORD<input id="wpass" type="password" maxlength="63" placeholder="Unchanged"></label>
+        <label>NEW PASSWORD FOR "ZOOMPEDAL"<input id="wap" type="password" maxlength="63" placeholder="Unchanged"></label>
+        <label>&nbsp;<button class="btn pri" style="height:36px">Save and restart the board</button></label>
+      </form>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <div id="cover"><h1 id="coverh"></h1><p id="coverp"></p><button class="btn" id="coverfull">Full screen</button></div>
+  <input type="file" id="patchfile" hidden>
+  <div id="dlg"><form><h2 id="dlgh"></h2><p id="dlgp"></p><input id="dlgi" maxlength="20" autocapitalize="characters" spellcheck="false"><div class="btns"><button type="button" class="btn" id="dlgno">Cancel</button><button class="btn pri" id="dlgyes"></button></div></form></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

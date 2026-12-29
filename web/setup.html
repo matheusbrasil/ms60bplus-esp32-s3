@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up the MS-60B+ remote</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0 auto;max-width:560px;padding:20px 18px 40px;background:#0d0f14;color:#e8ecf3;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 6px}p{margin:6px 0;color:#aab2c3}
+ol{padding-left:22px;margin:8px 0}li{margin:7px 0}b{color:#fff}
+a.b{display:block;text-align:center;padding:14px;margin:12px 0;border-radius:12px;background:#4ad6c4;color:#04201c;font-weight:800;text-decoration:none}
+a.b.s{background:#1e2430;color:#e8ecf3;border:1px solid #2a3140}
+.n{font-size:13.5px}
+</style>
+</head>
+<body>
+<h1>MS-60B+ remote</h1>
+<p>Already set up on this device?</p>
+<a class="b" id="open" href="https://192.168.4.1/">Open the remote</a>
+<h2>First time on this device</h2>
+<p>Install the board's certificate once, so that this device trusts the board. It is valid only for the board's own addresses.</p>
+<a class="b s" id="crt" href="/zoompedal.crt" download>Download the certificate</a>
+<div id="android">
+<h2>Android</h2>
+<ol>
+<li>Tap <b>Download the certificate</b>.</li>
+<li>Open <b>Settings</b>, search for <b>CA certificate</b>, tap it, choose <b>Install anyway</b> and pick <b>zoompedal.crt</b>. Android may ask you to set a screen lock.</li>
+<li>Come back here in <b>Chrome</b> and tap <b>Open the remote</b>.</li>
+<li>In Chrome's menu, choose <b>Add to Home screen</b>, then <b>Install</b>.</li>
+</ol>
+<p class="n">Android then shows "Network may be monitored". It shows that for every certificate you add yourself.</p>
+</div>
+<div id="ios">
+<h2>iPhone and iPad</h2>
+<ol>
+<li>In <b>Safari</b>, tap <b>Download the certificate</b> and choose <b>Allow</b>.</li>
+<li>Open <b>Settings</b>, tap <b>Profile Downloaded</b>, then <b>Install</b>. It is also under <b>General, VPN &amp; Device Management</b>. Not there? Open <b>Files, Downloads</b> and tap <b>zoompedal.crt</b>.</li>
+<li>Open <b>Settings, General, About, Certificate Trust Settings</b> and switch on <b>ZoomPedal remote</b>.</li>
+<li>Come back here and tap <b>Open the remote</b>.</li>
+<li>Tap Safari's <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+</ol>
+</div>
+<p class="n">On a computer: open the downloaded file and add it to the trusted root authorities.</p>
+<script>
+document.getElementById('open').href = 'https://' + location.hostname + '/';
+var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+// With "download", Safari only stores the file; without it, it offers to install the profile.
+if (ios) { document.getElementById('android').remove(); document.getElementById('crt').removeAttribute('download'); }
+else if (/Android/.test(navigator.userAgent)) document.getElementById('ios').remove();
+</script>
+</body>
+</html>
